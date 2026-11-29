@@ -12,12 +12,14 @@
     body { background: #f5f1e8; font-family: 'Inter', sans-serif; color: #1a1a1a; line-height: 1.6; padding: 40px 20px; min-height: 100vh; }
     .container { max-width: 1400px; margin: 0 auto; }
     .header { text-align: center; margin-bottom: 80px; }
-    .main-title { font-family: 'Dancing Script', cursive; font-size: 82px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; overflow: hidden; white-space: nowrap; animation: typing 3.5s steps(40, end) forwards; width: 0; margin: 0 auto; text-align: center; }
+    .main-title { font-family: 'Dancing Script', cursive; font-size: 82px; font-weight: 700; color: #1a1a1a; margin: 0 auto 20px; overflow: hidden; white-space: nowrap; animation: typing 3.5s steps(40, end) forwards; width: 0; max-width: 100%; text-align: center; }
     @keyframes typing { from { width: 0 } to { width: 100% } }
     .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
     .course-card { background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,.08); border: 1px solid #e8e2d6; transition: all .3s ease; display: flex; flex-direction: column; }
     .course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+    .book-card { grid-column: 2; }
     .course-image { width: 100%; height: 280px; object-fit: cover; object-position: center; border-radius: 12px; margin-bottom: 30px; transition: transform .3s ease; border: 1px solid rgba(184,134,11,.28); box-shadow: 0 8px 22px rgba(80,58,10,.12); }
+    .book-card .course-image { object-position: center 40%; }
     .course-card:hover .course-image { transform: scale(1.05); }
     .course-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
     .course-price { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
@@ -27,42 +29,42 @@
     .topics-list li { padding: 5px 0; border-bottom: 1px solid #f0f0f0; position: relative; padding-left: 20px; }
     .topics-list li:before { content: "✓"; position: absolute; left: 0; color: #b8860b; font-weight: 700; }
     .topics-list li:last-child { border-bottom: none; }
-    .buy-button, .submit-button { width: 100%; background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all .3s ease; }
-    .buy-button { margin-top: auto; }
-    .buy-button:hover, .submit-button:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
+    .buy-button { width: 100%; background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all .3s ease; margin-top: auto; }
+    .buy-button:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
     .modal { display: none; position: fixed; z-index: 1000; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.8); justify-content: center; align-items: center; padding: 15px; }
-    .modal-content { background: white; padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: 90vh; overflow-y: auto; }
+    .modal-content { background: white; padding: 36px; border-radius: 20px; width: 95%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: 90vh; overflow-y: auto; }
     .docs-modal .modal-content { max-width: 800px; max-height: 85vh; }
-    .modal-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 25px; text-align: center; color: #1a1a1a; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px; text-align: center; color: #1a1a1a; }
     .docs-content { max-height: 60vh; overflow-y: auto; padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; line-height: 1.6; }
     .docs-content h3 { color: #d4af37; margin: 20px 0 10px; font-size: 18px; }
     .docs-content p { margin-bottom: 15px; }
     .docs-content ul { margin-bottom: 15px; padding-left: 20px; }
-    .form-group { margin-bottom: 20px; }
-    .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
-    .form-input { width: 100%; padding: 15px; border: 2px solid #e8e2d6; border-radius: 10px; font-size: 16px; transition: border-color .3s ease; }
-    .form-input:focus { outline: none; border-color: #d4af37; }
-    .form-input:invalid:not(:placeholder-shown) { border-color: #ff6b6b; }
-    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 10px; }
-    .checkbox-group input[type="checkbox"] { margin-top: 3px; transform: scale(1.2); }
-    .checkbox-group label { font-size: 14px; line-height: 1.4; }
-    .checkbox-group a { color: #d4af37; text-decoration: none; cursor: pointer; }
+    .course-summary { padding: 16px; background: #faf7f0; border: 1px solid #e8e2d6; border-radius: 12px; margin-bottom: 18px; text-align: center; }
+    .course-summary-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #1a1a1a; }
+    .course-summary-price { font-size: 26px; font-weight: 700; color: #b8860b; margin-top: 4px; }
+    .step-box { background: #fff8e1; padding: 16px 18px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid #d4af37; font-size: 14px; line-height: 1.6; }
+    .step-box strong { color: #1a1a1a; }
+    .step-box a.bot-inline-link { color: #0077b5; font-weight: 600; text-decoration: underline; }
+    .step-box a.bot-inline-link:hover { color: #005582; }
+    .action-btn { display: block; width: 100%; text-align: center; padding: 16px 18px; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; transition: all .25s ease; margin-bottom: 12px; }
+    .btn-mono { background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; }
+    .btn-mono:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
+    .btn-bot { background: #0088cc; color: #fff; }
+    .btn-bot:hover { background: #0077b5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,136,204,.25); }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; }
+    .checkbox-group input[type="checkbox"] { margin-top: 3px; transform: scale(1.2); cursor: pointer; }
+    .checkbox-group label { font-size: 13px; line-height: 1.45; color: #444; cursor: pointer; }
+    .checkbox-group a { color: #b8860b; font-weight: 600; text-decoration: none; cursor: pointer; }
     .checkbox-group a:hover { text-decoration: underline; }
-    .submit-button { margin-top: 10px; }
-    .submit-button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
     .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: #999; line-height: 1; }
     .close:hover { color: #333; }
-    .loading { display: none; text-align: center; color: #d4af37; margin-top: 10px; }
-    .success-message { display: none; background: #d4ffd4; color: #2d5016; padding: 20px; border-radius: 10px; margin-top: 15px; text-align: center; line-height: 1.6; }
-    .error-message { display: none; background: #ffd4d4; color: #501616; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center; }
-    .instructions { background: #fff8e1; padding: 20px; border-radius: 10px; margin: 20px 0; text-align: left; border-left: 4px solid #d4af37; }
     .footer { text-align: center; padding: 40px 20px; margin-top: 50px; border-top: 1px solid #e8e2d6; background: #f9f9f9; }
     .footer-links { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px; }
     .footer-link { color: #666; text-decoration: none; font-size: 14px; cursor: pointer; transition: color .3s ease; }
     .footer-link:hover { color: #d4af37; }
     .copyright { color: #999; font-size: 12px; }
-    @media (max-width: 1200px) { .courses-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto 60px; } .main-title { font-size: 62px; } }
-    @media (max-width: 768px) { body { padding: 25px 14px; } .header { margin-bottom: 45px; } .main-title { font-size: 42px; } .course-card { padding: 25px; } .course-image { height: 200px; } .modal-content { padding: 20px 15px; margin: 10px; } .docs-modal .modal-content { padding: 20px; } .docs-content { padding: 15px; font-size: 14px; } .form-input { padding: 14px; font-size: 16px; } .instructions { padding: 15px; margin: 15px 0; font-size: 14px; } .footer-links { gap: 20px; flex-direction: column; } }
+    @media (max-width: 1200px) { .courses-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto 60px; } .book-card { grid-column: auto; } .main-title { font-size: 62px; } }
+    @media (max-width: 768px) { body { padding: 25px 14px; } .header { margin-bottom: 45px; } .main-title { font-size: 40px; } .course-card { padding: 25px; } .course-image { height: 200px; } .modal-content { padding: 22px 16px; margin: 10px; } .docs-modal .modal-content { padding: 20px; } .docs-content { padding: 15px; font-size: 14px; } .footer-links { gap: 20px; flex-direction: column; } }
 
     .footer-benefits { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 850px; margin: 0 auto 28px; gap: 18px; }
     .footer-benefit { color: #4b3820; font-family: 'Playfair Display', serif; font-size: 18px; padding: 12px; border-right: 1px solid #c59a36; }
@@ -137,333 +139,238 @@
         <button class="buy-button" onclick="openOrderForm('003')">Хочу!</button>
     </div>
 
+    <!-- КНИГА: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
+    <div class="course-card book-card">
+        <img alt="Книга «Твоё Предназначение»" class="course-image" loading="lazy" src="https://i.postimg.cc/bJVhF86d/98797A42-D8A2-4F04-BB88-6FADB0B64401.png"/>
+        <h2 class="course-title" id="title-004"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-004"></span>
+            <span class="new-price" id="new-004"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Кто ты на самом деле</li>
+            <li>Раскрой свои сильные стороны</li>
+            <li>Матрица судьбы: путь к самопознанию</li>
+            <li>Что мешает двигаться вперёд</li>
+            <li>Преврати желания в цели и результат</li>
+            <li>Дисциплина и движение вперёд</li>
+            <li>Создай своё видение будущего</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('004')">Хочу!</button>
+    </div>
+
 </div>
 </div>
-<div class="footer"><div class="footer-benefits"><div class="footer-benefit"><span class="footer-benefit-icon">💎</span>Личностный рост</div><div class="footer-benefit"><span class="footer-benefit-icon">📈</span>Финансовая свобода</div><div class="footer-benefit"><span class="footer-benefit-icon">🏆</span>Успех и достижения</div></div><p class="footer-slogan">Инвестируй в себя — создавай жизнь мечты!</p>
-<div class="footer-links">
-<a class="footer-link" onclick="openDocumentModal('offer')">📄 Публичная оферта</a>
-<a class="footer-link" onclick="openDocumentModal('privacy')">🔒 Политика конфиденциальности</a>
-<a class="footer-link" onclick="openDocumentModal('terms')">📑 Договор оказания услуг</a>
+<div class="footer">
+    <div class="footer-benefits">
+        <div class="footer-benefit"><span class="footer-benefit-icon">💎</span>Личностный рост</div>
+        <div class="footer-benefit"><span class="footer-benefit-icon">📈</span>Финансовая свобода</div>
+        <div class="footer-benefit"><span class="footer-benefit-icon">🏆</span>Успех и достижения</div>
+    </div>
+    <p class="footer-slogan">Инвестируй в себя — создавай жизнь мечты!</p>
+    <div class="footer-links">
+        <a class="footer-link" onclick="openDocumentModal('offer')">📄 Публичная оферта</a>
+        <a class="footer-link" onclick="openDocumentModal('privacy')">🔒 Политика конфиденциальности</a>
+        <a class="footer-link" onclick="openDocumentModal('terms')">📑 Договор оказания услуг</a>
+    </div>
+    <p class="copyright">© 2024 Mr. Grey Billionaire. Все права защищены.</p>
 </div>
-<p class="copyright">© 2024 Mr. Grey Billionaire. Все права защищены.</p>
-</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ И ОТПРАВКИ ЧЕКА В БОТА -->
 <div class="modal" id="orderModal">
 <div class="modal-content">
-<span class="close" onclick="closeOrderForm()">×</span>
-<h2 class="modal-title">Оформление заказа</h2>
-<form id="orderForm">
-<div class="form-group">
-<label class="form-label" for="customerName">Имя *</label>
-<input autocomplete="given-name" class="form-input" id="customerName" name="customerName" placeholder="Ваше имя (от 2 до 50 символов)" required="" type="text" minlength="2" maxlength="50" pattern="^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ\s\-]{2,50}$" title="Только буквы, пробелы и дефисы (2-50 символов)"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="telegram">Telegram *</label>
-<input class="form-input" id="telegram" name="telegram" placeholder="@username" required="" type="text" minlength="4" maxlength="33" pattern="^@?[a-zA-Z0-9_]{3,32}$" title="Никнейм Telegram (3-32 символа, буквы, цифры, _)"/>
-</div>
-<div class="form-group">
-<label class="form-label">Выбранный курс</label>
-<div id="courseInfo" style="padding: 15px; background: #f8f9fa; border-radius: 10px; font-weight: 600;"></div>
-</div>
-<div class="checkbox-group">
-<input id="agreeTerms" name="agreeTerms" required="" type="checkbox"/>
-<label for="agreeTerms">Я соглашаюсь с <a onclick="openDocumentModal('offer')">публичной офертой</a>, <a onclick="openDocumentModal('privacy')">политикой конфиденциальности</a> и <a onclick="openDocumentModal('terms')">договором оказания услуг</a></label>
-</div>
-<div class="instructions">
-<strong>📨 После оплаты:</strong><br/><br/>
-                    1. Отправьте скриншот квитанции и номер заявки<br/><br/>
-                    2. Перейдите по ссылке ниже и прикрепите скриншот в нашу группу:<br/>
-<strong><a href="https://t.me/+LsJb7pmIoY1jODI6" rel="noopener noreferrer" style="color: #d4af37;" target="_blank">👉 Группа для отправки чеков</a></strong><br/><br/>
-<strong>🔐 После проверки оплаты вас добавят в Telegram-канал соответствующего курса.</strong>
-</div>
-<button class="submit-button" id="submitButton" type="submit">Создать заявку и перейти к оплате</button>
-<div class="loading" id="loading">Отправляем заявку...</div>
-<div class="success-message" id="successMessage"></div>
-<div class="error-message" id="errorMessage">❌ Ошибка отправки. Пожалуйста, попробуйте ещё раз.</div>
-</form>
+    <span class="close" onclick="closeOrderForm()">×</span>
+    <h2 class="modal-title" id="modalTitle">Оплата курса</h2>
+
+    <div class="course-summary">
+        <div class="course-summary-name" id="modalCourseName"></div>
+        <div class="course-summary-price" id="modalCoursePrice"></div>
+    </div>
+
+    <div class="checkbox-group">
+        <input id="agreeTerms" name="agreeTerms" checked type="checkbox"/>
+        <label for="agreeTerms">Я соглашаюсь с <a onclick="openDocumentModal('offer')">публичной офертой</a>, <a onclick="openDocumentModal('privacy')">политикой конфиденциальности</a> и <a onclick="openDocumentModal('terms')">договором оказания услуг</a></label>
+    </div>
+
+    <div class="step-box">
+        <strong>1.</strong> <span id="step1Text">Оплатите курс по ссылке Monobank.</span><br/>
+        <strong>2.</strong> Откройте <a class="bot-inline-link" href="https://t.me/MrGreyCoursesBot" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">@MrGreyCoursesBot</a> и пришлите скриншот чека через 🖇️. (Или напишите <strong>оплата</strong>).<br/>
+        <strong>3.</strong> <span id="step3Text">После проверки оплаты вас добавят в группу телеграмм.</span>
+    </div>
+
+    <a class="action-btn btn-mono" id="monoPayLink" href="#" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">
+        💳 Оплатить в Monobank
+    </a>
+
+    <a class="action-btn btn-bot" id="telegramBotLink" href="https://t.me/MrGreyCoursesBot" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">
+        📸 Перейти в @MrGreyCoursesBot и отправить чек
+    </a>
 </div>
 </div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДОКУМЕНТОВ -->
 <div class="modal docs-modal" id="docsModal">
 <div class="modal-content">
-<span class="close" onclick="closeDocumentModal()">×</span>
-<h2 class="modal-title" id="docsTitle">Документ</h2>
-<div class="docs-content" id="docsContent"></div>
+    <span class="close" onclick="closeDocumentModal()">×</span>
+    <h2 class="modal-title" id="docsTitle">Документ</h2>
+    <div class="docs-content" id="docsContent"></div>
 </div>
 </div>
+
 <script>
-        // ===== ВСЕ ДАННЫЕ О КУРСАХ ТУТ =====
-        const COURSES = {
-            '001': { 
-                name: 'Секреты Богатства', 
-                price: 1000, 
-                oldPrice: 5000,
-                jar: 'https://send.monobank.ua/jar/87iGHDjBx8' 
-            },
-            '002': { 
-                name: 'Твоё Предназначение', 
-                price: 500, 
-                oldPrice: 3000,
-                jar: 'https://send.monobank.ua/jar/iAotyRB15' 
-            },
-            '003': { 
-                name: 'Как достигать Цели', 
-                price: 450, 
-                oldPrice: 3000,
-                jar: 'https://send.monobank.ua/jar/8DtbgApXf6' 
-            }
-        };
-        // ====================================
+    const BOT_URL = 'https://t.me/MrGreyCoursesBot';
 
-        let currentCourse = '';
-        let currentPrice = 0;
-        let currentCourseId = '';
-        let applicationCounter = 1;
-        let lastSubmitTime = 0; // Защита от спама
+    const COURSES = {
+        '001': {
+            name: 'Секреты Богатства',
+            price: 1000,
+            oldPrice: 5000,
+            jar: 'https://send.monobank.ua/jar/87iGHDjBx8'
+        },
+        '002': {
+            name: 'Твоё Предназначение',
+            price: 500,
+            oldPrice: 3000,
+            jar: 'https://send.monobank.ua/jar/iAotyRB15'
+        },
+        '003': {
+            name: 'Как достигать Цели',
+            price: 450,
+            oldPrice: 3000,
+            jar: 'https://send.monobank.ua/jar/8DtbgApXf6'
+        },
+        '004': {
+            name: 'Книга «Твоё Предназначение»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: 'https://send.monobank.ua/jar/2CyAZdewZG'
+        }
+    };
 
-        // Автозаполнение карточек курсов при загрузке страницы
-        document.addEventListener('DOMContentLoaded', () => {
-            Object.keys(COURSES).forEach(id => {
-                const course = COURSES[id];
-                
-                const titleEl = document.getElementById(`title-${id}`);
-                if (titleEl) titleEl.textContent = course.name;
-                
-                const newPriceEl = document.getElementById(`new-${id}`);
-                if (newPriceEl) newPriceEl.textContent = `${course.price} грн`;
-                
-                const oldPriceEl = document.getElementById(`old-${id}`);
-                if (oldPriceEl) oldPriceEl.textContent = course.oldPrice ? `${course.oldPrice} грн` : '';
-            });
+    document.addEventListener('DOMContentLoaded', () => {
+        Object.keys(COURSES).forEach(id => {
+            const course = COURSES[id];
+
+            const titleEl = document.getElementById(`title-${id}`);
+            if (titleEl) titleEl.textContent = course.name;
+
+            const newPriceEl = document.getElementById(`new-${id}`);
+            if (newPriceEl) newPriceEl.textContent = `${course.price} грн`;
+
+            const oldPriceEl = document.getElementById(`old-${id}`);
+            if (oldPriceEl) oldPriceEl.textContent = course.oldPrice ? `${course.oldPrice} грн` : '';
         });
 
-        // Функция для экранирования HTML (защита от XSS)
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
-                tag => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    "'": '&#39;',
-                    '"': '&quot;'
-                }[tag] || tag)
-            );
+        const botLinkEl = document.getElementById('telegramBotLink');
+        if (botLinkEl) botLinkEl.href = BOT_URL;
+    });
+
+    const documents = {
+        offer: {
+            title: '📄 ПУБЛИЧНАЯ ОФЕРТА',
+            content: `
+                <h3>1. ОБЩИЕ ПОЛОЖЕНИЯ</h3>
+                <p>1.1. Данный документ является предложением TM Mr.Grey (далее — Исполнитель) заключить договор на оказание информационно-консультационных услуг.</p>
+                <p>1.2. Акцептом оферты является полная оплата Заказчиком выбранного курса или книги.</p>
+                <h3>2. ПРЕДМЕТ ДОГОВОРА</h3>
+                <p>2.1. Исполнитель предоставляет доступ к информационным материалам выбранного курса или книги.</p>
+                <p>2.2. Формат предоставления услуг: видеозаписи, книга в формате PDF и иные учебные материалы в Telegram-канале.</p>
+                <h3>3. ПОРЯДОК ОПЛАТЫ И ДОСТУПА</h3>
+                <p>3.1. Доступ предоставляется после проверки поступления оплаты.</p>
+                <p>3.2. Срок доступа к материалам: бессрочно, если иное не указано в описании курса.</p>
+                <h3>4. ВОЗВРАТ СРЕДСТВ</h3>
+                <p>4.1. Условия возврата не предусмотрены, т.к. данный информационный продукт является авторским правом и как только он вам будет предоставлен, то считается что услуга оказана.</p>
+                <h3>5. АВТОРСКИЕ ПРАВА</h3>
+                <p>5.1. Материалы курса и книги защищены авторским правом. Их копирование, распространение, предоставление ссылок на закрытые группы и перепродажа без разрешения правообладателя запрещены.</p>
+            `
+        },
+        privacy: {
+            title: '🔒 ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ',
+            content: `
+                <h3>1. КАКИЕ ДАННЫЕ СОБИРАЮТСЯ</h3>
+                <ul>
+                    <li>Имя и никнейм пользователя Telegram</li>
+                    <li>Информация о выбранном курсе или книге и заказе</li>
+                    <li>Скриншот или документ чека для проверки оплаты</li>
+                </ul>
+                <h3>2. ДЛЯ ЧЕГО ИСПОЛЬЗУЮТСЯ ДАННЫЕ</h3>
+                <ul>
+                    <li>Обработка заказа и проверка оплаты</li>
+                    <li>Предоставление доступа к соответствующему курсу или книге</li>
+                    <li>Связь с покупателем по вопросам заказа и поддержки</li>
+                </ul>
+                <h3>3. ПЕРЕДАЧА И ЗАЩИТА ДАННЫХ</h3>
+                <p>Переписка и чек передаются через Telegram-бота для проверки оплаты. Данные вашей банковской карты на этом сайте не собираются и не запрашиваются.</p>
+            `
+        },
+        terms: {
+            title: '📑 ДОГОВОР ОКАЗАНИЯ УСЛУГ',
+            content: `
+                <h3>1. СРОКИ ОКАЗАНИЯ УСЛУГ</h3>
+                <ul><li>Доступ к материалам предоставляется после проверки поступления оплаты.</li></ul>
+                <h3>2. ОБЯЗАННОСТИ СТОРОН</h3>
+                <p><strong>Исполнитель обязуется:</strong></p>
+                <ul><li>Предоставить оплаченный доступ к материалам выбранного курса или книги.</li></ul>
+                <p><strong>Заказчик обязуется:</strong></p>
+                <ul><li>Не распространять материалы курса или книги и соблюдать авторские права.</li></ul>
+                <h3>3. ОТВЕТСТВЕННОСТЬ</h3>
+                <p>Исполнитель не гарантирует конкретные финансовые, карьерные или иные результаты обучения. Результаты зависят от действий и обстоятельств Заказчика.</p>
+            `
+        }
+    };
+
+    function openDocumentModal(docType) {
+        document.getElementById('docsTitle').textContent = documents[docType].title;
+        document.getElementById('docsContent').innerHTML = documents[docType].content;
+        document.getElementById('docsModal').style.display = 'flex';
+    }
+    function closeDocumentModal() { document.getElementById('docsModal').style.display = 'none'; }
+
+    function openOrderForm(courseId) {
+        const courseData = COURSES[courseId];
+        if (!courseData) {
+            alert('Ошибка: товар не найден');
+            return;
         }
 
-        const documents = {
-            offer: {
-                title: '📄 ПУБЛИЧНАЯ ОФЕРТА',
-                content: `
-                    <h3>1. ОБЩИЕ ПОЛОЖЕНИЯ</h3>
-                    <p>1.1. Данный документ является предложением TM Mr.Grey (далее — Исполнитель) заключить договор на оказание информационно-консультационных услуг.</p>
-                    <p>1.2. Акцептом оферты является полная оплата Заказчиком выбранного курса.</p>
-                    <h3>2. ПРЕДМЕТ ДОГОВОРА</h3>
-                    <p>2.1. Исполнитель предоставляет доступ к информационным материалам выбранного курса.</p>
-                    <p>2.2. Формат предоставления услуг: видеозаписи и иные учебные материалы в Telegram-канале.</p>
-                    <h3>3. ПОРЯДОК ОПЛАТЫ И ДОСТУПА</h3>
-                    <p>3.1. Доступ предоставляется после проверки поступления оплаты.</p>
-                    <p>3.2. Срок доступа к материалам: бессрочно, если иное не указано в описании курса.</p>
-                    <h3>4. ВОЗВРАТ СРЕДСТВ</h3>
-                    <p>4.1. Условия возврата не предусмотрены, т.к. данный информационный продукт является авторским правом и как только он вам будет предоставлен, то то считается что услуга оказана.</p>
-                    <h3>5. АВТОРСКИЕ ПРАВА</h3>
-                    <p>5.1. Материалы курса защищены авторским правом. Их копирование, распространение, копирование, предоставление ссылок на закрытые группы и перепродажа без разрешения правообладателя запрещены.</p>
-                `
-            },
-            privacy: {
-                title: '🔒 ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ',
-                content: `
-                    <h3>1. КАКИЕ ДАННЫЕ СОБИРАЮТСЯ</h3>
-                    <ul>
-                        <li>Имя покупателя</li>
-                        <li>Имя пользователя Telegram</li>
-                        <li>Информация о выбранном курсе и заказе</li>
-                        <li>Информация, необходимая для проверки оплаты</li>
-                    </ul>
-                    <h3>2. ДЛЯ ЧЕГО ИСПОЛЬЗУЮТСЯ ДАННЫЕ</h3>
-                    <ul>
-                        <li>Обработка заказа и проверка оплаты</li>
-                        <li>Предоставление доступа к соответствующему курсу</li>
-                        <li>Связь с покупателем по вопросам заказа и технической поддержки</li>
-                    </ul>
-                    <h3>3. ПЕРЕДАЧА И ЗАЩИТА ДАННЫХ</h3>
-                    <p>Данные заказа передаются через Telegram для обработки заявки. Не собираются и не запрашиваются данные вашей банковской карты на этом сайте.</p>
-                `
-            },
-            terms: {
-                title: '📑 ДОГОВОР ОКАЗАНИЯ УСЛУГ',
-                content: `
-                    <h3>1. СРОКИ ОКАЗАНИЯ УСЛУГ</h3>
-                    <ul><li>Доступ к материалам предоставляется после проверки поступления оплаты.</li></ul>
-                    <h3>2. ОБЯЗАННОСТИ СТОРОН</h3>
-                    <p><strong>Исполнитель обязуется:</strong></p>
-                    <ul><li>Предоставить оплаченный доступ к материалам выбранного курса.</li></ul>
-                    <p><strong>Заказчик обязуется:</strong></p>
-                    <ul><li>Не распространять материалы курса и соблюдать авторские права.</li></ul>
-                    <h3>3. ОТВЕТСТВЕННОСТЬ</h3>
-                    <p>Исполнитель не гарантирует конкретные финансовые, карьерные или иные результаты обучения. Результаты зависят от действий и обстоятельств Заказчика.</p>
-                `
-            }
-        };
+        const isBook = courseData.type === 'book';
+        document.getElementById('modalTitle').textContent = isBook ? 'Оплата книги' : 'Оплата курса';
+        document.getElementById('step1Text').textContent = isBook ? 'Оплатите книгу по ссылке Monobank.' : 'Оплатите курс по ссылке Monobank.';
+        document.getElementById('step3Text').textContent = isBook
+            ? 'После проверки оплаты вас добавят в Telegram-канал, где вы получите книгу в PDF.'
+            : 'После проверки оплаты вас добавят в группу телеграмм.';
 
-        function openDocumentModal(docType) {
-            document.getElementById('docsTitle').textContent = documents[docType].title;
-            document.getElementById('docsContent').innerHTML = documents[docType].content;
-            document.getElementById('docsModal').style.display = 'flex';
+        document.getElementById('modalCourseName').textContent = courseData.name;
+        document.getElementById('modalCoursePrice').textContent = `${courseData.price} грн`;
+        document.getElementById('monoPayLink').href = courseData.jar;
+        document.getElementById('monoPayLink').textContent = `💳 Оплатить ${courseData.price} грн в Monobank`;
+        document.getElementById('orderModal').style.display = 'flex';
+    }
+    function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
+
+    function checkTermsAgreement(event) {
+        const agreed = document.getElementById('agreeTerms').checked;
+        if (!agreed) {
+            event.preventDefault();
+            alert('Пожалуйста, отметьте согласие с офертой и политикой конфиденциальности.');
+            return false;
         }
-        function closeDocumentModal() { document.getElementById('docsModal').style.display = 'none'; }
+        return true;
+    }
 
-        function openOrderForm(courseId) {
-            const courseData = COURSES[courseId];
-            if (!courseData) {
-                alert('Ошибка: курс не найден');
-                return;
-            }
+    window.addEventListener('click', function(event) {
+        const orderModal = document.getElementById('orderModal');
+        const docsModal = document.getElementById('docsModal');
+        if (event.target === orderModal) closeOrderForm();
+        if (event.target === docsModal) closeDocumentModal();
+    });
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') { closeOrderForm(); closeDocumentModal(); }
+    });
 
-            currentCourse = courseData.name;
-            currentPrice = courseData.price;
-            currentCourseId = courseId;
-
-            document.getElementById('orderForm').reset();
-            document.getElementById('courseInfo').textContent = `${currentCourse} — ${currentPrice} грн`;
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'none';
-            document.getElementById('errorMessage').style.display = 'none';
-            document.getElementById('submitButton').disabled = false;
-            document.getElementById('orderModal').style.display = 'flex';
-        }
-        function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
-
-        document.getElementById('orderForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // --- ЗАЩИТА ОТ СПАМА (1 МИНУТА) ---
-            const nowTime = Date.now();
-            if (nowTime - lastSubmitTime < 60000) {
-                const secondsLeft = Math.ceil((60000 - (nowTime - lastSubmitTime)) / 1000);
-                alert(`⏳ Подождите ${secondsLeft} сек. перед созданием новой заявки.`);
-                return;
-            }
-
-            if (!document.getElementById('agreeTerms').checked) {
-                alert('Пожалуйста, согласитесь с условиями документов.');
-                return;
-            }
-
-            const submitButton = document.getElementById('submitButton');
-            const loading = document.getElementById('loading');
-            const successMessage = document.getElementById('successMessage');
-            const errorMessage = document.getElementById('errorMessage');
-            
-            // Валидация полей (дополнительно к HTML5)
-            const rawName = document.getElementById('customerName').value.trim();
-            const rawTelegram = document.getElementById('telegram').value.trim();
-            
-            if (rawName.length < 2 || rawName.length > 50) {
-                alert('Имя должно быть от 2 до 50 символов.');
-                return;
-            }
-
-            const tgRegex = /^@?[a-zA-Z0-9_]{3,32}$/;
-            if (!tgRegex.test(rawTelegram)) {
-                alert('Пожалуйста, введите корректный никнейм Telegram (например, @username).');
-                return;
-            }
-            
-            // Экранирование для безопасности
-            const safeName = escapeHTML(rawName);
-            const safeTelegram = escapeHTML(rawTelegram);
-
-            submitButton.disabled = true;
-            loading.style.display = 'block';
-            successMessage.style.display = 'none';
-            errorMessage.style.display = 'none';
-
-            const applicationNumber = String(applicationCounter++).padStart(3, '0');
-            const now = new Date();
-            const dateString = `${String(now.getDate()).padStart(2, '0')}${String(now.getMonth() + 1).padStart(2, '0')}`;
-            const applicationId = `${applicationNumber}_${dateString}`;
-            
-            const formData = {
-                applicationNumber,
-                applicationId,
-                customerName: safeName,
-                telegram: safeTelegram,
-                course: currentCourse,
-                courseId: currentCourseId,
-                price: currentPrice,
-                timestamp: now.toLocaleString('uk-UA')
-            };
-
-            const telegramMessage = `
-🆕 ЗАЯВКА #${formData.applicationNumber}
-──────────────
-👤 Имя: ${formData.customerName}
-📱 Telegram: ${formData.telegram}
-🎓 Курс: ${formData.course}
-💰 Сумма: ${formData.price} грн
-🆔 ID: ${formData.applicationId}
-🕐 Дата: ${formData.timestamp}
-            `.trim();
-
-            const telegramUrl = 'https://api.telegram.org/bot8556748976:AAELSzNBuhtPJTE0kLgh8yGVaX8J9ziC7V4/sendMessage';
-            const params = new URLSearchParams({
-                chat_id: '1700615936',
-                text: telegramMessage
-            });
-
-            fetch(`${telegramUrl}?${params}`, { method: 'POST' })
-                .then(response => {
-                    if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-                    return response.json();
-                })
-                .then(data => {
-                    if (!data.ok) throw new Error(data.description || 'Telegram API error');
-                    loading.style.display = 'none';
-                    
-                    lastSubmitTime = Date.now();
-
-                    const paymentUrl = COURSES[formData.courseId].jar;
-
-                    successMessage.innerHTML = `
-                        <div style="font-size:24px; margin-bottom:12px; color: #2d5016;">✅ Заявка #${formData.applicationNumber} создана!</div>
-                        <div style="font-size:14px; color:#555; margin-bottom:15px;">Ваш номер: <b>#${formData.applicationNumber}</b>. Он понадобится для проверки.</div>
-                        
-                        <div style="display: flex; flex-direction: column; gap: 10px;">
-                            <!-- Кнопка оплаты -->
-                            <a href="${paymentUrl}" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; padding: 15px; border-radius: 10px; font-weight: bold; text-decoration: none;">
-                                💳 Оплатить ${formData.price} грн
-                            </a>
-                            
-                            <!-- Кнопка отправки чека в группу -->
-                            <a href="https://t.me/+LsJb7pmIoY1jODI6" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background: #0088cc; color: #fff; padding: 15px; border-radius: 10px; font-weight: bold; text-decoration: none;">
-                                📸 Я оплатил, отправить чек
-                            </a>
-                        </div>
-                        
-                        <div style="font-size:13px; color:#777; margin-top:15px; line-height:1.4;">
-                            ⚠️ В комментарии к переводу в Monobank укажите номер заявки <b>#${formData.applicationNumber}</b>.
-                        </div>
-                    `;
-                    successMessage.style.display = 'block';
-                })
-                .catch(error => {
-                    console.error('Ошибка отправки в Telegram:', error);
-                    loading.style.display = 'none';
-                    errorMessage.style.display = 'block';
-                    submitButton.disabled = false;
-                });
-        });
-
-        window.addEventListener('click', function(event) {
-            const orderModal = document.getElementById('orderModal');
-            const docsModal = document.getElementById('docsModal');
-            if (event.target === orderModal) closeOrderForm();
-            if (event.target === docsModal) closeDocumentModal();
-        });
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') { closeOrderForm(); closeDocumentModal(); }
-        });
-
-        localStorage.setItem('site_version', '8.0');
-        console.log('Mr. Grey Courses v8.0');
-    </script>
+    localStorage.setItem('site_version', '9.3');
+    console.log('Mr. Grey Courses v9.3');
+</script>
 </body>
 </html>
