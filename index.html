@@ -3,165 +3,951 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Mr. Grey Billionaire</title>
-<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" rel="icon"/>
+<title>Mr. Grey Billionaire — Мышление. Развитие. Результат.</title>
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>" rel="icon"/>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
-    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #f5f1e8; font-family: 'Inter', sans-serif; color: #1a1a1a; line-height: 1.6; padding: 40px 20px; min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 80px; }
-    .main-title { font-family: 'Dancing Script', cursive; font-size: 82px; font-weight: 700; color: #1a1a1a; margin: 0 auto 20px; overflow: hidden; white-space: nowrap; animation: typing 3.5s steps(40, end) forwards; width: 0; max-width: 100%; text-align: center; }
-    @keyframes typing { from { width: 0 } to { width: 100% } }
-    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
-    .course-card { background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,.08); border: 1px solid #e8e2d6; transition: all .3s ease; display: flex; flex-direction: column; }
-    .course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,.12); }
-    .book-card { grid-column: 2; }
-    .course-image { width: 100%; height: 280px; object-fit: cover; object-position: center; border-radius: 12px; margin-bottom: 30px; transition: transform .3s ease; border: 1px solid rgba(184,134,11,.28); box-shadow: 0 8px 22px rgba(80,58,10,.12); }
-    .book-card .course-image { object-position: center 40%; }
-    .course-card:hover .course-image { transform: scale(1.05); }
-    .course-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
-    .course-price { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .old-price { font-size: 20px; color: #999; text-decoration: line-through; }
-    .new-price { font-size: 32px; font-weight: 700; color: #b8860b; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
-    .topics-list { list-style: none; margin-bottom: 30px; flex-grow: 1; }
-    .topics-list li { padding: 5px 0; border-bottom: 1px solid #f0f0f0; position: relative; padding-left: 20px; }
-    .topics-list li:before { content: "✓"; position: absolute; left: 0; color: #b8860b; font-weight: 700; }
-    .topics-list li:last-child { border-bottom: none; }
-    .buy-button { width: 100%; background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all .3s ease; margin-top: auto; }
-    .buy-button:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
-    .modal { display: none; position: fixed; z-index: 1000; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.8); justify-content: center; align-items: center; padding: 15px; }
-    .modal-content { background: white; padding: 36px; border-radius: 20px; width: 95%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: 90vh; overflow-y: auto; }
-    .docs-modal .modal-content { max-width: 800px; max-height: 85vh; }
-    .modal-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px; text-align: center; color: #1a1a1a; }
-    .docs-content { max-height: 60vh; overflow-y: auto; padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; line-height: 1.6; }
-    .docs-content h3 { color: #d4af37; margin: 20px 0 10px; font-size: 18px; }
-    .docs-content p { margin-bottom: 15px; }
-    .docs-content ul { margin-bottom: 15px; padding-left: 20px; }
-    .course-summary { padding: 16px; background: #faf7f0; border: 1px solid #e8e2d6; border-radius: 12px; margin-bottom: 18px; text-align: center; }
-    .course-summary-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #1a1a1a; }
-    .course-summary-price { font-size: 26px; font-weight: 700; color: #b8860b; margin-top: 4px; }
-    .step-box { background: #fff8e1; padding: 16px 18px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid #d4af37; font-size: 14px; line-height: 1.6; }
-    .step-box strong { color: #1a1a1a; }
-    .step-box a.bot-inline-link { color: #0077b5; font-weight: 600; text-decoration: underline; }
-    .step-box a.bot-inline-link:hover { color: #005582; }
-    .action-btn { display: block; width: 100%; text-align: center; padding: 16px 18px; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; transition: all .25s ease; margin-bottom: 12px; }
-    .btn-mono { background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; }
-    .btn-mono:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
-    .btn-bot { background: #0088cc; color: #fff; }
-    .btn-bot:hover { background: #0077b5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,136,204,.25); }
-    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; }
-    .checkbox-group input[type="checkbox"] { margin-top: 3px; transform: scale(1.2); cursor: pointer; }
-    .checkbox-group label { font-size: 13px; line-height: 1.45; color: #444; cursor: pointer; }
-    .checkbox-group a { color: #b8860b; font-weight: 600; text-decoration: none; cursor: pointer; }
-    .checkbox-group a:hover { text-decoration: underline; }
-    .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: #999; line-height: 1; }
-    .close:hover { color: #333; }
-    .footer { text-align: center; padding: 40px 20px; margin-top: 50px; border-top: 1px solid #e8e2d6; background: #f9f9f9; }
-    .footer-links { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px; }
-    .footer-link { color: #666; text-decoration: none; font-size: 14px; cursor: pointer; transition: color .3s ease; }
-    .footer-link:hover { color: #d4af37; }
-    .copyright { color: #999; font-size: 12px; }
-    @media (max-width: 1200px) { .courses-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto 60px; } .book-card { grid-column: auto; } .main-title { font-size: 62px; } }
-    @media (max-width: 768px) { body { padding: 25px 14px; } .header { margin-bottom: 45px; } .main-title { font-size: 40px; } .course-card { padding: 25px; } .course-image { height: 200px; } .modal-content { padding: 22px 16px; margin: 10px; } .docs-modal .modal-content { padding: 20px; } .docs-content { padding: 15px; font-size: 14px; } .footer-links { gap: 20px; flex-direction: column; } }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
 
-    .footer-benefits { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 850px; margin: 0 auto 28px; gap: 18px; }
-    .footer-benefit { color: #4b3820; font-family: 'Playfair Display', serif; font-size: 18px; padding: 12px; border-right: 1px solid #c59a36; }
-    .footer-benefit:last-child { border-right: 0; }
-    .footer-benefit-icon { display: block; color: #b8860b; font-size: 28px; margin-bottom: 5px; }
-    .footer-slogan { color: #8b5e18; font-family: 'Dancing Script', cursive; font-size: 30px; margin: 10px auto 24px; }
-    @media (max-width: 600px) { .footer-benefits { grid-template-columns: 1fr; gap: 4px; } .footer-benefit { border-right: 0; border-bottom: 1px solid #e3d2aa; } .footer-slogan { font-size: 25px; } }
+    :root {
+        --bg-dark: #0b0907;
+        --bg-card: #14100c;
+        --bg-card-hover: #1b1510;
+        --gold-light: #f6e09e;
+        --gold-main: #d4af37;
+        --gold-dark: #9e781c;
+        --border-gold: rgba(212, 175, 55, 0.32);
+        --border-gold-strong: rgba(212, 175, 55, 0.65);
+        --text-main: #f5efe6;
+        --text-muted: #b8ad9e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+        background: radial-gradient(circle at top center, #1e160d 0%, var(--bg-dark) 55%, #070605 100%);
+        font-family: 'Inter', sans-serif;
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ ДЛЯ ПК */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-gold);
+        background: rgba(11, 9, 7, 0.92);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 90;
+    }
+
+    .brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--gold-light);
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-size: 16px;
+    }
+
+    .top-nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .top-nav a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        transition: color 0.25s ease;
+    }
+
+    .top-nav a:hover {
+        color: var(--gold-main);
+    }
+
+    .top-nav span.nav-disabled {
+        color: rgba(245, 239, 230, 0.42);
+        font-size: 13px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        cursor: default;
+        user-select: none;
+    }
+
+    /* ГЛАВНЫЙ ЭКРАН (HERO) */
+    .hero-section {
+        padding: 24px 0 36px;
+    }
+
+    .hero-banner-wrap {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border-gold-strong);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(212, 175, 55, 0.12);
+        background: #0d0a08;
+    }
+
+    .hero-banner-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* СПИСОК КРУПНЫХ КНОПОК ПОД ГЛАВНЫМ ФОТО (АДАПТИВ ПОД ТЕЛЕФОН И ПК) */
+    .quick-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+    }
+
+    .menu-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #19130d 0%, #110d09 100%);
+        border: 1px solid var(--border-gold);
+        color: var(--text-main);
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .menu-pill-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .menu-pill-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(212, 175, 55, 0.12);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: var(--gold-light);
+        flex-shrink: 0;
+    }
+
+    .menu-pill-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        color: var(--gold-light);
+    }
+
+    .menu-pill-arrow {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--border-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-main);
+        font-size: 15px;
+        transition: transform 0.25s ease, background 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    a.menu-pill:hover {
+        border-color: var(--gold-main);
+        background: linear-gradient(145deg, #231a11 0%, #16100a 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(212, 175, 55, 0.16);
+    }
+
+    a.menu-pill:hover .menu-pill-arrow {
+        transform: translateX(3px);
+        background: var(--gold-main);
+        color: #0b0907;
+    }
+
+    /* ВЫДЕЛЕННАЯ КНОПКА TELEGRAM */
+    a.menu-pill-tg {
+        border-color: rgba(212, 175, 55, 0.6);
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(20, 16, 12, 0.95) 100%);
+    }
+
+    /* НЕКЛИКАБЕЛЬНЫЕ КНОПКИ (ПО УСЛОВИЮ СОГЛАСОВАНИЯ) */
+    .menu-pill-disabled {
+        opacity: 0.58;
+        cursor: default;
+        user-select: none;
+    }
+
+    .menu-pill-disabled .menu-pill-title {
+        color: var(--text-muted);
+    }
+
+    /* СЕКЦИИ КАТАЛОГА (КУРСЫ И КНИГИ) */
+    .catalog-section {
+        padding: 56px 0 24px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .section-kicker {
+        display: inline-block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        color: var(--gold-main);
+        margin-bottom: 8px;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 40px;
+        font-weight: 700;
+        background: linear-gradient(180deg, #fff4cf 0%, #d4af37 65%, #a37b1d 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+    }
+
+    .section-divider {
+        width: 90px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        margin: 14px auto 0;
+    }
+
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin-bottom: 30px;
+    }
+
+    .course-card {
+        background: linear-gradient(180deg, var(--bg-card) 0%, #0e0b08 100%);
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+        border: 1px solid var(--border-gold);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .course-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold-main);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.14);
+    }
+
+    .course-image-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 22px;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        background: #090705;
+    }
+
+    .course-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.35s ease;
+        display: block;
+    }
+
+    .course-card:hover .course-image {
+        transform: scale(1.04);
+    }
+
+    .course-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--gold-light);
+        margin-bottom: 14px;
+        line-height: 1.3;
+    }
+
+    .course-price {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .old-price {
+        font-size: 17px;
+        color: #7d7468;
+        text-decoration: line-through;
+    }
+
+    .new-price {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--gold-main);
+    }
+
+    /* ОПИСАНИЕ В СТОЛБИК */
+    .topics-list {
+        list-style: none;
+        margin-bottom: 26px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .topics-list li {
+        padding: 6px 0 6px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        font-size: 14.5px;
+        color: #e6dfd5;
+        line-height: 1.45;
+    }
+
+    .topics-list li::before {
+        content: "◆";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        color: var(--gold-main);
+        font-size: 11px;
+    }
+
+    .topics-list li:last-child {
+        border-bottom: none;
+    }
+
+    .buy-button {
+        width: 100%;
+        background: linear-gradient(135deg, #f3d678 0%, #d4af37 50%, #9f791d 100%);
+        color: #120d07;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        margin-top: auto;
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.22);
+    }
+
+    .buy-button:hover {
+        background: linear-gradient(135deg, #ffe694 0%, #dfc04d 50%, #b38922 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+    }
+
+    /* ФУТЕР */
+    .footer {
+        text-align: center;
+        padding: 50px 20px 40px;
+        margin-top: 60px;
+        border-top: 1px solid var(--border-gold);
+        background: #080705;
+    }
+
+    .footer-benefits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 900px;
+        margin: 0 auto 30px;
+        gap: 18px;
+    }
+
+    .footer-benefit {
+        color: var(--gold-light);
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        padding: 14px;
+        border-right: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .footer-benefit:last-child {
+        border-right: 0;
+    }
+
+    .footer-benefit-icon {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+
+    .footer-slogan {
+        color: var(--gold-main);
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        margin: 10px auto 28px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+
+    .footer-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition: color 0.25s ease;
+    }
+
+    .footer-link:hover {
+        color: var(--gold-main);
+    }
+
+    .copyright {
+        color: #6f675c;
+        font-size: 12px;
+    }
+
+    /* МОДАЛЬНЫЕ ОКНА (ОПЛАТА И ДОКУМЕНТЫ) */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(6px);
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .modal-content {
+        background: #15110d;
+        color: var(--text-main);
+        padding: 34px;
+        border-radius: 20px;
+        width: 95%;
+        max-width: 500px;
+        border: 1px solid var(--border-gold-strong);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .docs-modal .modal-content {
+        max-width: 800px;
+        max-height: 85vh;
+    }
+
+    .modal-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        margin-bottom: 18px;
+        text-align: center;
+        color: var(--gold-light);
+    }
+
+    .docs-content {
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 20px;
+        background: #0d0a08;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        line-height: 1.65;
+        color: #dfd7cc;
+    }
+
+    .docs-content h3 {
+        color: var(--gold-main);
+        margin: 18px 0 8px;
+        font-size: 17px;
+    }
+
+    .docs-content p { margin-bottom: 14px; }
+    .docs-content ul { margin-bottom: 14px; padding-left: 20px; }
+
+    .course-summary {
+        padding: 16px;
+        background: #0d0a08;
+        border: 1px solid var(--border-gold);
+        border-radius: 12px;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .course-summary-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+
+    .course-summary-price {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold-main);
+        margin-top: 4px;
+    }
+
+    .step-box {
+        background: rgba(212, 175, 55, 0.08);
+        padding: 16px 18px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        border-left: 4px solid var(--gold-main);
+        font-size: 14px;
+        line-height: 1.65;
+        color: #eae3d9;
+    }
+
+    .step-box strong { color: var(--gold-light); }
+
+    .step-box a.bot-inline-link {
+        color: #5bc0ff;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+    .action-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 16px 18px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        margin-bottom: 12px;
+    }
+
+    .btn-mono {
+        background: linear-gradient(135deg, #f3d678 0%, #d4af37 50%, #9f791d 100%);
+        color: #120d07;
+    }
+
+    .btn-mono:hover {
+        background: linear-gradient(135deg, #ffe694 0%, #dfc04d 50%, #b38922 100%);
+        transform: translateY(-2px);
+    }
+
+    .btn-bot {
+        background: #0088cc;
+        color: #fff;
+    }
+
+    .btn-bot:hover {
+        background: #0077b5;
+        transform: translateY(-2px);
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 14px 0 18px;
+        padding: 12px 14px;
+        background: #0d0a08;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        margin-top: 3px;
+        transform: scale(1.2);
+        cursor: pointer;
+        accent-color: var(--gold-main);
+    }
+
+    .checkbox-group label {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    .checkbox-group a {
+        color: var(--gold-main);
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .checkbox-group a:hover { text-decoration: underline; }
+
+    .close {
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: var(--text-muted);
+        line-height: 1;
+    }
+
+    .close:hover { color: var(--gold-light); }
+
+    /* АДАПТИВНОСТЬ ПОД ПЛАНШЕТЫ И СМАРТФОНЫ */
+    @media (max-width: 1100px) {
+        .courses-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .top-bar {
+            display: none;
+        }
+
+        .hero-section {
+            padding: 14px 0 24px;
+        }
+
+        .hero-banner-wrap {
+            border-radius: 14px;
+        }
+
+        .quick-menu {
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .menu-pill {
+            padding: 14px 16px;
+        }
+
+        .menu-pill-title {
+            font-size: 16px;
+        }
+
+        .catalog-section {
+            padding: 38px 0 14px;
+        }
+
+        .section-title {
+            font-size: 30px;
+        }
+
+        .courses-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .course-card {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 22px;
+        }
+
+        .footer-benefits {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .footer-benefit {
+            border-right: 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-links {
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-content {
+            padding: 22px 16px;
+        }
+    }
 </style>
 </head>
 <body>
+
+<!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ ДЛЯ ПК -->
+<header class="top-bar">
+    <a class="brand-mini" href="#">👑 MR. GREY BILLIONAIRE</a>
+    <nav class="top-nav">
+        <a href="#courses-section">Курсы</a>
+        <a href="#books-section">Книги</a>
+        <span class="nav-disabled">Консультация</span>
+        <span class="nav-disabled">Заказ рекламы</span>
+        <span class="nav-disabled">Отзывы</span>
+    </nav>
+</header>
+
 <div class="container">
-<div class="header"><h1 class="main-title">Mr. Grey Billionaire</h1></div>
-<div class="courses-grid">
 
-    <!-- КУРС 1: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
-    <div class="course-card">
-        <img alt="Иллюстрация курса «Твоё Предназначение»" class="course-image" loading="lazy" src="https://i.postimg.cc/vT3GDd65/IMG-0389.jpg"/>
-        <h2 class="course-title" id="title-002"></h2>
-        <div class="course-price">
-            <span class="old-price" id="old-002"></span>
-            <span class="new-price" id="new-002"></span>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero-section">
+        <div class="hero-banner-wrap">
+            <img alt="Mr. Grey Billionaire — Мышление. Развитие. Результат." class="hero-banner-img" src="hero-banner.jpg"/>
         </div>
-        <ul class="topics-list">
-            <li>Как найти своё предназначение</li>
-            <li>Как раскрыть свой потенциал</li>
-            <li>Как жить осознанно</li>
-            <li>Как определить миссию и цели жизни</li>
-            <li>Как найти свой путь и призвание</li>
-            <li>Как обрести внутреннюю гармонию</li>
-            <li>Как реализовать себя в жизни</li>
-        </ul>
-        <button class="buy-button" onclick="openOrderForm('002')">Хочу!</button>
-    </div>
 
-    <!-- КУРС 2: СЕКРЕТЫ БОГАТСТВА -->
-    <div class="course-card">
-        <img alt="Иллюстрация курса «Секреты Богатства»" class="course-image" loading="lazy" src="https://i.postimg.cc/YSqZqmz2/IMG-0390.jpg"/>
-        <h2 class="course-title" id="title-001"></h2>
-        <div class="course-price">
-            <span class="old-price" id="old-001"></span>
-            <span class="new-price" id="new-001"></span>
-        </div>
-        <ul class="topics-list">
-            <li>Как управлять финансами</li>
-            <li>Как создать стабильный доход</li>
-            <li>Как достичь финансовой свободы</li>
-            <li>Мышление миллионера</li>
-            <li>Инвестиции для начинающих</li>
-            <li>Финансовая грамотность</li>
-            <li>Создание денежных потоков</li>
-        </ul>
-        <button class="buy-button" onclick="openOrderForm('001')">Хочу!</button>
-    </div>
+        <!-- КРУПНЫЕ КНОПКИ НАВИГАЦИИ (АДАПТИВНЫЕ ДЛЯ МОБИЛЬНЫХ И ПК) -->
+        <div class="quick-menu">
+            <a class="menu-pill" href="#courses-section">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">🎓</span>
+                    <span class="menu-pill-title">Курсы</span>
+                </div>
+                <span class="menu-pill-arrow">→</span>
+            </a>
 
-    <!-- КУРС 3: КАК ДОСТИГАТЬ ЦЕЛИ -->
-    <div class="course-card">
-        <img alt="Иллюстрация курса «Как достигать Цели»" class="course-image" loading="lazy" src="https://i.postimg.cc/yYmbmTfm/IMG-0391.jpg"/>
-        <h2 class="course-title" id="title-003"></h2>
-        <div class="course-price">
-            <span class="old-price" id="old-003"></span>
-            <span class="new-price" id="new-003"></span>
-        </div>
-        <ul class="topics-list">
-            <li>Как ставить цели правильно</li>
-            <li>Как планировать и действовать</li>
-            <li>Как реализовать мечты</li>
-            <li>Планирование и дисциплина</li>
-            <li>Как преодолевать препятствия</li>
-            <li>Как сохранять мотивацию</li>
-            <li>Как доводить начатое до конца</li>
-        </ul>
-        <button class="buy-button" onclick="openOrderForm('003')">Хочу!</button>
-    </div>
+            <a class="menu-pill" href="#books-section">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">📖</span>
+                    <span class="menu-pill-title">Книги</span>
+                </div>
+                <span class="menu-pill-arrow">→</span>
+            </a>
 
-    <!-- КНИГА: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
-    <div class="course-card book-card">
-        <img alt="Книга «Твоё Предназначение»" class="course-image" loading="lazy" src="https://i.postimg.cc/bJVhF86d/98797A42-D8A2-4F04-BB88-6FADB0B64401.png"/>
-        <h2 class="course-title" id="title-004"></h2>
-        <div class="course-price">
-            <span class="old-price" id="old-004"></span>
-            <span class="new-price" id="new-004"></span>
+            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">🏛️</span>
+                    <span class="menu-pill-title">Mr. Grey Academy</span>
+                </div>
+                <span class="menu-pill-arrow">•</span>
+            </div>
+
+            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">💎</span>
+                    <span class="menu-pill-title">Mr. Grey Private Club</span>
+                </div>
+                <span class="menu-pill-arrow">•</span>
+            </div>
+
+            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">🤝</span>
+                    <span class="menu-pill-title">Консультация</span>
+                </div>
+                <span class="menu-pill-arrow">•</span>
+            </div>
+
+            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">📢</span>
+                    <span class="menu-pill-title">Заказ рекламы</span>
+                </div>
+                <span class="menu-pill-arrow">•</span>
+            </div>
+
+            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">⭐</span>
+                    <span class="menu-pill-title">Отзывы</span>
+                </div>
+                <span class="menu-pill-arrow">•</span>
+            </div>
+
+            <a class="menu-pill menu-pill-tg" href="https://t.me/+QhTWLDK9DqxmNTMy" target="_blank" rel="noopener noreferrer">
+                <div class="menu-pill-left">
+                    <span class="menu-pill-icon">✈️</span>
+                    <span class="menu-pill-title">Присоединиться в Telegram</span>
+                </div>
+                <span class="menu-pill-arrow">→</span>
+            </a>
         </div>
-        <ul class="topics-list">
-            <li>Кто ты на самом деле</li>
-            <li>Раскрой свои сильные стороны</li>
-            <li>Матрица судьбы: путь к самопознанию</li>
-            <li>Что мешает двигаться вперёд</li>
-            <li>Преврати желания в цели и результат</li>
-            <li>Дисциплина и движение вперёд</li>
-            <li>Создай своё видение будущего</li>
-        </ul>
-        <button class="buy-button" onclick="openOrderForm('004')">Хочу!</button>
-    </div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: КУРСЫ -->
+    <section class="catalog-section" id="courses-section">
+        <div class="section-header">
+            <span class="section-kicker">Образовательные программы</span>
+            <h2 class="section-title">КУРСЫ</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="courses-grid">
+            <!-- КУРС 1: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
+            <div class="course-card">
+                <div class="course-image-wrap">
+                    <img alt="Курс «Твоё Предназначение»" class="course-image" loading="lazy" src="course-purpose.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-002"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-002"></span>
+                    <span class="new-price" id="new-002"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Как найти своё предназначение</li>
+                    <li>Как раскрыть свой потенциал</li>
+                    <li>Как жить осознанно</li>
+                    <li>Как определить миссию и цели жизни</li>
+                    <li>Как найти свой путь и призвание</li>
+                    <li>Как обрести внутреннюю гармонию</li>
+                    <li>Как реализовать себя в жизни</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('002')">Хочу!</button>
+            </div>
+
+            <!-- КУРС 2: СЕКРЕТЫ БОГАТСТВА -->
+            <div class="course-card">
+                <div class="course-image-wrap">
+                    <img alt="Курс «Секреты Богатства»" class="course-image" loading="lazy" src="course-wealth.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-001"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-001"></span>
+                    <span class="new-price" id="new-001"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Как управлять финансами</li>
+                    <li>Как создать стабильный доход</li>
+                    <li>Как достичь финансовой свободы</li>
+                    <li>Мышление миллионера</li>
+                    <li>Инвестиции для начинающих</li>
+                    <li>Финансовая грамотность</li>
+                    <li>Создание денежных потоков</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('001')">Хочу!</button>
+            </div>
+
+            <!-- КУРС 3: КАК ДОСТИГАТЬ ЦЕЛИ -->
+            <div class="course-card">
+                <div class="course-image-wrap">
+                    <img alt="Курс «Как достигать Цели»" class="course-image" loading="lazy" src="course-goals.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-003"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-003"></span>
+                    <span class="new-price" id="new-003"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Как ставить цели правильно</li>
+                    <li>Как планировать и действовать</li>
+                    <li>Как реализовать мечты</li>
+                    <li>Планирование и дисциплина</li>
+                    <li>Как преодолевать препятствия</li>
+                    <li>Как сохранять мотивацию</li>
+                    <li>Как доводить начатое до конца</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('003')">Хочу!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: КНИГИ -->
+    <section class="catalog-section" id="books-section">
+        <div class="section-header">
+            <span class="section-kicker">Книжная коллекция Mr. Grey Billionaire</span>
+            <h2 class="section-title">КНИГИ</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="courses-grid">
+            <!-- КНИГА 1: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
+            <div class="course-card book-card">
+                <div class="course-image-wrap">
+                    <img alt="Книга «Твоё Предназначение»" class="course-image" loading="lazy" src="book-purpose.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-004"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-004"></span>
+                    <span class="new-price" id="new-004"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Кто ты на самом деле</li>
+                    <li>Раскрой свои сильные стороны</li>
+                    <li>Матрица судьбы: путь к самопознанию</li>
+                    <li>Что мешает двигаться вперёд</li>
+                    <li>Преврати желания в цели и результат</li>
+                    <li>Дисциплина и движение вперёд</li>
+                    <li>Создай своё видение будущего</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('004')">Хочу!</button>
+            </div>
+
+            <!-- КНИГА 2: ИСКУССТВО ДОСТИЖЕНИЯ ЦЕЛЕЙ -->
+            <div class="course-card book-card">
+                <div class="course-image-wrap">
+                    <img alt="Книга «Искусство Достижения Целей»" class="course-image" loading="lazy" src="book-goals.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-005"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-005"></span>
+                    <span class="new-price" id="new-005"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Как находить свои цели</li>
+                    <li>Как переходить к действиям</li>
+                    <li>Как превращать мечты в результат</li>
+                    <li>Система и дисциплина</li>
+                    <li>Как проходить преграды</li>
+                    <li>Как удерживать фокус и энергию</li>
+                    <li>Как доводить дела до финала</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('005')">Хочу!</button>
+            </div>
+
+            <!-- КНИГА 3: ЗАКОНЫ БОГАТСТВА -->
+            <div class="course-card book-card">
+                <div class="course-image-wrap">
+                    <img alt="Книга «Законы Богатства»" class="course-image" loading="lazy" src="book-wealth.jpg"/>
+                </div>
+                <h3 class="course-title" id="title-006"></h3>
+                <div class="course-price">
+                    <span class="old-price" id="old-006"></span>
+                    <span class="new-price" id="new-006"></span>
+                </div>
+                <ul class="topics-list">
+                    <li>Как создать финансовую подушку</li>
+                    <li>Источники стабильного дохода</li>
+                    <li>Как начать инвестировать</li>
+                    <li>Как запускать денежные потоки</li>
+                    <li>Ошибки, которые мешают стать богаче</li>
+                    <li>Законы управления деньгами</li>
+                    <li>Ваш путь к финансовой свободе</li>
+                </ul>
+                <button class="buy-button" onclick="openOrderForm('006')">Хочу!</button>
+            </div>
+        </div>
+    </section>
 
 </div>
-</div>
-<div class="footer">
+
+<!-- ФУТЕР -->
+<footer class="footer">
     <div class="footer-benefits">
         <div class="footer-benefit"><span class="footer-benefit-icon">💎</span>Личностный рост</div>
         <div class="footer-benefit"><span class="footer-benefit-icon">📈</span>Финансовая свобода</div>
@@ -173,8 +959,8 @@
         <a class="footer-link" onclick="openDocumentModal('privacy')">🔒 Политика конфиденциальности</a>
         <a class="footer-link" onclick="openDocumentModal('terms')">📑 Договор оказания услуг</a>
     </div>
-    <p class="copyright">© 2024 Mr. Grey Billionaire. Все права защищены.</p>
-</div>
+    <p class="copyright">© 2026 Mr. Grey Billionaire. Все права защищены.</p>
+</footer>
 
 <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ И ОТПРАВКИ ЧЕКА В БОТА -->
 <div class="modal" id="orderModal">
@@ -220,6 +1006,9 @@
 <script>
     const BOT_URL = 'https://t.me/MrGreyCoursesBot';
 
+    // Одна общая ссылка Monobank для всех книг
+    const BOOK_JAR = 'https://send.monobank.ua/jar/2CyAZdewZG';
+
     const COURSES = {
         '001': {
             name: 'Курс «Секреты Богатства»',
@@ -244,7 +1033,21 @@
             type: 'book',
             price: 250,
             oldPrice: 1000,
-            jar: 'https://send.monobank.ua/jar/2CyAZdewZG'
+            jar: BOOK_JAR
+        },
+        '005': {
+            name: 'Книга «Искусство Достижения Целей»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: BOOK_JAR
+        },
+        '006': {
+            name: 'Книга «Законы Богатства»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: BOOK_JAR
         }
     };
 
@@ -369,8 +1172,8 @@
         if (event.key === 'Escape') { closeOrderForm(); closeDocumentModal(); }
     });
 
-    localStorage.setItem('site_version', '9.3');
-    console.log('Mr. Grey Courses v9.3');
+    localStorage.setItem('site_version', '10.0');
+    console.log('Mr. Grey Billionaire v10.0');
 </script>
 </body>
 </html>
