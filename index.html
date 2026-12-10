@@ -1131,7 +1131,21 @@
             jar: ''
         }
     };
+function getCoursePricing(id, fallbackCourse) {
+  const pricingConfig = window.PRICING || { saleActive: true, items: {} };
+  const override = (pricingConfig.items && pricingConfig.items[id]) || {};
+  const salePrice = override.price ?? fallbackCourse.price;
+  const baseOldPrice = override.oldPrice !== undefined ? override.oldPrice : fallbackCourse.oldPrice;
 
+  if (pricingConfig.saleActive) {
+    return { currentPrice: salePrice, strikethroughPrice: baseOldPrice };
+  }
+
+  return {
+    currentPrice: baseOldPrice || salePrice,
+    strikethroughPrice: null
+  };
+}
     document.addEventListener('DOMContentLoaded', () => {
         Object.keys(COURSES).forEach(id => {
             const course = COURSES[id];
@@ -1139,11 +1153,13 @@
             const titleEl = document.getElementById(`title-${id}`);
             if (titleEl) titleEl.textContent = course.name;
 
+                      const { currentPrice, strikethroughPrice } = getCoursePricing(id, course);
+
             const newPriceEl = document.getElementById(`new-${id}`);
-            if (newPriceEl) newPriceEl.textContent = `${course.price} грн`;
+            if (newPriceEl) newPriceEl.textContent = `${currentPrice} грн`;
 
             const oldPriceEl = document.getElementById(`old-${id}`);
-            if (oldPriceEl) oldPriceEl.textContent = course.oldPrice ? `${course.oldPrice} грн` : '';
+            if (oldPriceEl) oldPriceEl.textContent = strikethroughPrice ? `${strikethroughPrice} грн` : '';
         });
 
         const botLinkEl = document.getElementById('telegramBotLink');
