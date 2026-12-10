@@ -1134,13 +1134,20 @@
     };
 
     function getCoursePricing(id, fallbackCourse) {
-        const pricingConfig = window.PRICING || { saleActive: true, items: {} };
+        const pricingConfig = window.PRICING || { items: {} };
         const override = (pricingConfig.items && pricingConfig.items[id]) || {};
+
         const salePrice = override.price ?? fallbackCourse.price;
         const baseOldPrice = override.oldPrice !== undefined ? override.oldPrice : fallbackCourse.oldPrice;
+        const isSale = override.sale !== undefined
+            ? Boolean(override.sale)
+            : (pricingConfig.saleActive !== undefined ? Boolean(pricingConfig.saleActive) : true);
 
-        if (pricingConfig.saleActive) {
-            return { currentPrice: salePrice, strikethroughPrice: baseOldPrice };
+        if (isSale) {
+            return {
+                currentPrice: salePrice,
+                strikethroughPrice: baseOldPrice && baseOldPrice !== salePrice ? baseOldPrice : null
+            };
         }
 
         return {
