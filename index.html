@@ -1078,6 +1078,7 @@
 </div>
 </div>
 
+<script src="prices.js"></script>
 <script>
     const BOT_URL = 'https://t.me/MrGreyCoursesBot';
 
@@ -1131,21 +1132,23 @@
             jar: ''
         }
     };
-function getCoursePricing(id, fallbackCourse) {
-  const pricingConfig = window.PRICING || { saleActive: true, items: {} };
-  const override = (pricingConfig.items && pricingConfig.items[id]) || {};
-  const salePrice = override.price ?? fallbackCourse.price;
-  const baseOldPrice = override.oldPrice !== undefined ? override.oldPrice : fallbackCourse.oldPrice;
 
-  if (pricingConfig.saleActive) {
-    return { currentPrice: salePrice, strikethroughPrice: baseOldPrice };
-  }
+    function getCoursePricing(id, fallbackCourse) {
+        const pricingConfig = window.PRICING || { saleActive: true, items: {} };
+        const override = (pricingConfig.items && pricingConfig.items[id]) || {};
+        const salePrice = override.price ?? fallbackCourse.price;
+        const baseOldPrice = override.oldPrice !== undefined ? override.oldPrice : fallbackCourse.oldPrice;
 
-  return {
-    currentPrice: baseOldPrice || salePrice,
-    strikethroughPrice: null
-  };
-}
+        if (pricingConfig.saleActive) {
+            return { currentPrice: salePrice, strikethroughPrice: baseOldPrice };
+        }
+
+        return {
+            currentPrice: baseOldPrice || salePrice,
+            strikethroughPrice: null
+        };
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         Object.keys(COURSES).forEach(id => {
             const course = COURSES[id];
@@ -1153,7 +1156,7 @@ function getCoursePricing(id, fallbackCourse) {
             const titleEl = document.getElementById(`title-${id}`);
             if (titleEl) titleEl.textContent = course.name;
 
-                      const { currentPrice, strikethroughPrice } = getCoursePricing(id, course);
+            const { currentPrice, strikethroughPrice } = getCoursePricing(id, course);
 
             const newPriceEl = document.getElementById(`new-${id}`);
             if (newPriceEl) newPriceEl.textContent = `${currentPrice} грн`;
@@ -1242,13 +1245,10 @@ function getCoursePricing(id, fallbackCourse) {
             : 'После проверки оплаты вас добавят в группу телеграмм.';
 
         document.getElementById('modalCourseName').textContent = courseData.name;
-                   const { currentPrice, strikethroughPrice } = getCoursePricing(id, course);
-
-            const newPriceEl = document.getElementById(`new-${id}`);
-            if (newPriceEl) newPriceEl.textContent = `${currentPrice} грн`;
-
-            const oldPriceEl = document.getElementById(`old-${id}`);
-            if (oldPriceEl) oldPriceEl.textContent = strikethroughPrice ? `${strikethroughPrice} грн` : '';
+        const { currentPrice } = getCoursePricing(courseId, courseData);
+        document.getElementById('modalCoursePrice').textContent = `${currentPrice} грн`;
+        document.getElementById('monoPayLink').href = courseData.jar;
+        document.getElementById('monoPayLink').textContent = `💳 Оплатить ${currentPrice} грн в Monobank`;
         document.getElementById('orderModal').style.display = 'flex';
     }
     function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
