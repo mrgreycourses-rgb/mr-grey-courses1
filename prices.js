@@ -9,7 +9,7 @@ window.PRICING = {
     '003': { sale: true,  price: 450,  oldPrice: 3000 }, // Курс «Как достигать Цели»
     '004': { sale: true,  price: 250,  oldPrice: 1000 }, // Книга «Твоё Предназначение»
     '005': { sale: true,  price: 250,  oldPrice: 1000 }, // Книга «Искусство Достижения Целей»
-    '006': { sale: true,  price: 250,  oldPrice: 1000 }  // Книга «Законы Богатства»
+    '006': { sale: true,  price: 250,  oldPrice: 1000 }, // Книга «Законы Богатства»
     '007': { sale: false, price: 10000, oldPrice: 10000 } // Курс «Свой сайт с нуля до запуска»
   }
 };
