@@ -355,10 +355,10 @@
 
     .buy-button {
         width: 100%;
-        background: linear-gradient(180deg, #f7e9c4 0%, #f1dfb0 50%, #e7cf96 100%) !important;
-        color: #1f1709 !important;
+        background: linear-gradient(135deg, #f5d76e 0%, #d4af37 50%, #b8860b 100%);
+        color: #1a1a1a;
         padding: 16px;
-        border: 1px solid #faefd2 !important;
+        border: none;
         border-radius: 12px;
         font-size: 16px;
         font-weight: 700;
@@ -367,21 +367,13 @@
         cursor: pointer;
         transition: all 0.25s ease;
         margin-top: auto;
-        box-shadow: 0 4px 12px rgba(212, 178, 106, 0.25), inset 0 1px 1px rgba(255, 252, 238, 0.9) !important;
+        box-shadow: 0 6px 18px rgba(184, 134, 11, 0.22);
     }
 
     .buy-button:hover {
         background: linear-gradient(135deg, #ffe382 0%, #dfb93f 50%, #9f7308 100%);
         transform: translateY(-2px);
         box-shadow: 0 10px 24px rgba(184, 134, 11, 0.32);
-    }
-
-    .buy-button:disabled {
-        opacity: 0.65 !important;
-        cursor: default !important;
-        pointer-events: none !important;
-        transform: none !important;
-        box-shadow: none !important;
     }
 
     /* ФУТЕР */
@@ -634,6 +626,12 @@
     }
 
     .close:hover { color: #333; }
+ .buy-button {
+    background: linear-gradient(180deg, #f7e9c4 0%, #f1dfb0 50%, #e7cf96 100%) !important;
+    color: #1f1709 !important;
+    border: 1px solid #faefd2 !important;
+    box-shadow: 0 4px 12px rgba(212, 178, 106, 0.25), inset 0 1px 1px rgba(255, 252, 238, 0.9) !important;
+}
 
     /* АДАПТИВНОСТЬ ПОД ПЛАНШЕТЫ И СМАРТФОНЫ */
     @media (max-width: 1100px) {
@@ -709,7 +707,7 @@
         .modal-content {
             padding: 22px 16px;
         }
-
+        
         .footer {
             margin-top: 28px !important;
             padding: 28px 16px 24px !important;
@@ -745,6 +743,7 @@
             gap: 10px !important;
             margin-bottom: 14px !important;
         }
+    }
     }
 </style>
 </head>
@@ -827,15 +826,13 @@
                 </div>
                 <span class="menu-pill-arrow">•</span>
             </div>
-
-            <div class="menu-pill menu-pill-disabled" aria-disabled="true">
+                <div class="menu-pill menu-pill-disabled" aria-disabled="true">
                 <div class="menu-pill-left">
                     <span class="menu-pill-icon">✈️</span>
                     <span class="menu-pill-title">Присоединиться к Сообществу</span>
                 </div>
                 <span class="menu-pill-arrow">•</span>
-            </div>
-        </div>
+            </div> </div>
     </section>
 
     <!-- РАЗДЕЛ 1: КУРСЫ -->
@@ -911,28 +908,6 @@
                     <li>Как доводить начатое до конца</li>
                 </ul>
                 <button class="buy-button" onclick="openOrderForm('003')">Купить</button>
-            </div>
-
-            <!-- КУРС 4: СВОЙ САЙТ С НУЛЯ ДО ЗАПУСКА -->
-            <div class="course-card">
-                <div class="course-image-wrap">
-                    <img alt="Курс «Свой сайт с нуля до запуска»" class="course-image" loading="lazy" src="course-site.jpg"/>
-                </div>
-                <h3 class="course-title" id="title-007"></h3>
-                <div class="course-price">
-                    <span class="old-price" id="old-007"></span>
-                    <span class="new-price" id="new-007"></span>
-                </div>
-                <ul class="topics-list">
-                    <li>Сборка сайта с нуля по шагам</li>
-                    <li>Как перейти от идеи к готовому сайту</li>
-                    <li>Как адаптировать сайт под телефон и компьютер</li>
-                    <li>Как подключить оплату и приём заявок</li>
-                    <li>Как подключить Telegram</li>
-                    <li>Как опубликовать сайт и проверить работу</li>
-                    <li>Готовый сайт под ключ своими руками</li>
-                </ul>
-                <button class="buy-button" disabled>Скоро в продаже</button>
             </div>
         </div>
     </section>
@@ -1118,12 +1093,6 @@
             price: 250,
             oldPrice: 1000,
             jar: BOOK_JAR
-        },
-        '007': {
-            name: 'Курс «Свой сайт с нуля до запуска»',
-            price: 10000,
-            oldPrice: null,
-            jar: ''
         }
     };
 
