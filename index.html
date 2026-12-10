@@ -1242,9 +1242,13 @@ function getCoursePricing(id, fallbackCourse) {
             : 'После проверки оплаты вас добавят в группу телеграмм.';
 
         document.getElementById('modalCourseName').textContent = courseData.name;
-        document.getElementById('modalCoursePrice').textContent = `${courseData.price} грн`;
-        document.getElementById('monoPayLink').href = courseData.jar;
-        document.getElementById('monoPayLink').textContent = `💳 Оплатить ${courseData.price} грн в Monobank`;
+                   const { currentPrice, strikethroughPrice } = getCoursePricing(id, course);
+
+            const newPriceEl = document.getElementById(`new-${id}`);
+            if (newPriceEl) newPriceEl.textContent = `${currentPrice} грн`;
+
+            const oldPriceEl = document.getElementById(`old-${id}`);
+            if (oldPriceEl) oldPriceEl.textContent = strikethroughPrice ? `${strikethroughPrice} грн` : '';
         document.getElementById('orderModal').style.display = 'flex';
     }
     function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
