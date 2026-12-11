@@ -1082,56 +1082,74 @@
 <script>
     const BOT_URL = 'https://t.me/MrGreyCoursesBot';
 
-    // Одна общая ссылка Monobank для всех книг
-    const BOOK_JAR = 'https://send.monobank.ua/jar/2CyAZdewZG';
+    // Ссылки на банки Monobank по направлениям
+    const COURSES_JAR = 'https://send.monobank.ua/jar/iAotyRB15';
+    const BOOKS_JAR = 'https://send.monobank.ua/jar/2CyAZdewZG';
+    // Добавляй сюда ссылки на вебинары по мере появления:
+    // например: '008': 'https://send.monobank.ua/jar/ВАША_ССЫЛКА'
+    const WEBINARS_JAR = {};
 
     const COURSES = {
         '001': {
             name: 'Курс «Секреты Богатства»',
+            type: 'course',
             price: 1000,
             oldPrice: 5000,
-            jar: 'https://send.monobank.ua/jar/87iGHDjBx8'
+            jar: COURSES_JAR
         },
         '002': {
             name: 'Курс «Твоё Предназначение»',
+            type: 'course',
             price: 500,
             oldPrice: 3000,
-            jar: 'https://send.monobank.ua/jar/iAotyRB15'
+            jar: COURSES_JAR
         },
         '003': {
             name: 'Курс «Как достигать Цели»',
+            type: 'course',
             price: 450,
             oldPrice: 3000,
-            jar: 'https://send.monobank.ua/jar/8DtbgApXf6'
+            jar: COURSES_JAR
         },
         '004': {
             name: 'Книга «Твоё Предназначение»',
             type: 'book',
             price: 250,
             oldPrice: 1000,
-            jar: BOOK_JAR
+            jar: BOOKS_JAR
         },
         '005': {
             name: 'Книга «Искусство Достижения Целей»',
             type: 'book',
             price: 250,
             oldPrice: 1000,
-            jar: BOOK_JAR
+            jar: BOOKS_JAR
         },
         '006': {
             name: 'Книга «Законы Богатства»',
             type: 'book',
             price: 250,
             oldPrice: 1000,
-            jar: BOOK_JAR
+            jar: BOOKS_JAR
         },
         '007': {
             name: 'Курс «Свой сайт с нуля до запуска»',
+            type: 'course',
             price: 10000,
             oldPrice: null,
-            jar: ''
+            jar: COURSES_JAR
         }
     };
+
+    function getItemJarUrl(id, itemData) {
+        if (itemData.type === 'webinar') {
+            return WEBINARS_JAR[id] || itemData.jar || '';
+        }
+        if (itemData.type === 'book') {
+            return itemData.jar || BOOKS_JAR;
+        }
+        return itemData.jar || COURSES_JAR;
+    }
 
     function getCoursePricing(id, fallbackCourse) {
         const pricingConfig = window.PRICING || { items: {} };
@@ -1245,8 +1263,22 @@
         }
 
         const isBook = courseData.type === 'book';
-        document.getElementById('modalTitle').textContent = isBook ? 'Оплата книги' : 'Оплата курса';
-        document.getElementById('step1Text').textContent = isBook ? 'Оплатите книгу по ссылке Monobank.' : 'Оплатите курс по ссылке Monobank.';
+        const isWebinar = courseData.type === 'webinar';
+        const jarUrl = getItemJarUrl(courseId, courseData);
+        const monoBtn = document.getElementById('monoPayLink');
+
+        document.getElementById('modalTitle').textContent = isBook
+            ? 'Оплата книги'
+            : isWebinar
+                ? 'Оплата вебинара'
+                : 'Оплата курса';
+
+        document.getElementById('step1Text').textContent = isBook
+            ? 'Оплатите книгу по ссылке Monobank.'
+            : isWebinar
+                ? 'Оплатите вебинар по ссылке Monobank.'
+                : 'Оплатите курс по ссылке Monobank.';
+
         document.getElementById('step3Text').textContent = isBook
             ? 'После проверки оплаты вас добавят в Telegram-канал, где вы получите книгу в PDF.'
             : 'После проверки оплаты вас добавят в группу телеграмм.';
@@ -1254,8 +1286,19 @@
         document.getElementById('modalCourseName').textContent = courseData.name;
         const { currentPrice } = getCoursePricing(courseId, courseData);
         document.getElementById('modalCoursePrice').textContent = `${currentPrice} грн`;
-        document.getElementById('monoPayLink').href = courseData.jar;
-        document.getElementById('monoPayLink').textContent = `💳 Оплатить ${currentPrice} грн в Monobank`;
+
+        if (jarUrl) {
+            monoBtn.href = jarUrl;
+            monoBtn.style.opacity = '1';
+            monoBtn.style.pointerEvents = 'auto';
+            monoBtn.textContent = `💳 Оплатить ${currentPrice} грн в Monobank`;
+        } else {
+            monoBtn.href = '#';
+            monoBtn.style.opacity = '0.5';
+            monoBtn.style.pointerEvents = 'none';
+            monoBtn.textContent = '💳 Ссылка на оплату скоро появится';
+        }
+
         document.getElementById('orderModal').style.display = 'flex';
     }
     function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
