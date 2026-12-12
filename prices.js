@@ -12,6 +12,6 @@ window.PRICING = {
     '006': { sale: true,  price: 250,   oldPrice: 1000  }, // Книга «Искусство Достижения Целей»
     '007': { sale: true,  price: 250,   oldPrice: 1000  }, // Книга «Законы Богатства»
     // '008': { sale: false, price: 0,     oldPrice: 0     }, // Пока неактивный резерв под 008
-    '009': { sale: true, price: 390,   oldPrice: 1000   }  // Курс «Создай свой мини-продукт»
+    '009': { sale: true, price: 390,    oldPrice: 1000  }  // Курс «Создай свой мини-продукт»
   }
 };
