@@ -839,6 +839,24 @@
             margin-bottom: 14px !important;
         }
     }
+    /* Убираем подсветку/выделение при касании на телефоне */
+.course-card {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* На ПК при наведении на любое место карточки — затемняем активную кнопку внутри неё */
+.course-card:hover .buy-button:not(:disabled) {
+    filter: brightness(0.88) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(184, 134, 11, 0.32) !important;
+}
+
+/* На телефоне при касании пальцем любого места карточки — затемняем активную кнопку внутри неё */
+.course-card:active .buy-button:not(:disabled) {
+    filter: brightness(0.85) !important;
+    transform: scale(0.99);
+}
 </style>
 </head>
 <body>
