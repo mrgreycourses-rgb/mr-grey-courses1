@@ -394,6 +394,64 @@
         box-shadow: none !important;
     }
 
+    /* БЛОК БЛАГОТВОРИТЕЛЬНОСТИ */
+    .charity-section {
+        padding: 24px 0 12px;
+    }
+
+    .charity-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        border-radius: 18px;
+        padding: 30px 36px;
+        box-shadow: 0 10px 30px rgba(80, 58, 10, 0.08);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .charity-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(28px, 3.2vw, 36px);
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 10px;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .charity-subtitle {
+        font-size: clamp(12.2px, 1.85vw, 21px);
+        color: var(--text-muted);
+        margin-bottom: 24px;
+        line-height: 1.4;
+        white-space: nowrap;
+        display: block;
+    }
+
+    .charity-button {
+        display: block;
+        width: 100%;
+        background: linear-gradient(180deg, #f7e9c4 0%, #f1dfb0 50%, #e7cf96 100%);
+        color: #1f1709;
+        padding: 17px 24px;
+        border: 1px solid #faefd2;
+        border-radius: 12px;
+        font-size: clamp(15px, 1.6vw, 18px);
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 12px rgba(212, 178, 106, 0.25), inset 0 1px 1px rgba(255, 252, 238, 0.9);
+    }
+
+    .charity-button:hover {
+        background: linear-gradient(135deg, #ffe382 0%, #dfb93f 50%, #9f7308 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(184, 134, 11, 0.32);
+    }
+
     /* ФУТЕР */
     .footer {
         text-align: center;
@@ -699,6 +757,30 @@
 
         .course-title {
             font-size: 22px;
+        }
+
+        .charity-section {
+            padding: 16px 0 8px;
+        }
+
+        .charity-card {
+            padding: 20px 12px;
+        }
+
+        .charity-title {
+            font-size: clamp(24px, 7.2vw, 30px);
+            margin-bottom: 8px;
+        }
+
+        .charity-subtitle {
+            font-size: clamp(11.2px, 3.25vw, 15px);
+            white-space: nowrap;
+            margin-bottom: 16px;
+        }
+
+        .charity-button {
+            padding: 15px 14px;
+            font-size: clamp(14px, 4.2vw, 16px);
         }
 
         .footer-benefits {
@@ -1043,6 +1125,17 @@
                 </ul>
                 <button class="buy-button" onclick="openOrderForm('007')">Купить</button>
             </div>
+        </div>
+    </section>
+
+    <!-- БЛОК БЛАГОТВОРИТЕЛЬНОСТИ -->
+    <section class="charity-section" id="charity-section">
+        <div class="charity-card">
+            <h2 class="charity-title">Благотворительность</h2>
+            <p class="charity-subtitle">Часть ресурсов проекта направляется на добрые дела и помощь</p>
+            <a class="charity-button" href="https://send.monobank.ua/jar/upp77HwJ8" target="_blank" rel="noopener noreferrer">
+                Поддержать
+            </a>
         </div>
     </section>
 
