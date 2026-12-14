@@ -1280,20 +1280,20 @@
         }
     };
 
-    const MODAL_COPY = {
+       const MODAL_COPY = {
         book: {
             title: 'Оплата книги',
-            step1: 'Нажмите: Оплатить ➡️ Поповнити Банку ➡️ Введите нужную сумму.',
+            step1: 'Нажмите: Оплатить<br>➡️ Поповнити Банку ➡️ Ввести нужную сумму.',
             step3: 'После проверки оплаты вас добавят в Telegram-канал, где вы получите книгу в PDF.'
         },
         webinar: {
             title: 'Оплата вебинара',
-            step1: 'Нажмите: Оплатить ➡️ Поповнити Банку ➡️ Введите нужную сумму.',
+            step1: 'Нажмите: Оплатить<br>➡️ Поповнити Банку ➡️ Ввести нужную сумму.',
             step3: 'После проверки оплаты вам отправят доступ к вебинару в Telegram.'
         },
         course: {
             title: 'Оплата курса',
-            step1: 'Нажмите: Оплатить ➡️ Поповнити Банку ➡️ Введите нужную сумму.',
+            step1: 'Нажмите: Оплатить<br>➡️ Поповнити Банку ➡️ Ввести нужную сумму.',
             step3: 'После проверки оплаты вас добавят в группу/канал Telegram.'
         }
     };
@@ -1438,8 +1438,8 @@
         const jarUrl = getJarUrl(item);
 
         document.getElementById('modalTitle').textContent = copy.title;
-        document.getElementById('step1Text').textContent = copy.step1;
-        document.getElementById('step3Text').textContent = copy.step3;
+        document.getElementById('step1Text').innerHTML = copy.step1;
+        document.getElementById('step3Text').innerHTML = copy.step3;
         document.getElementById('modalCourseName').textContent = item.name;
         document.getElementById('modalCoursePrice').textContent = `${currentPrice} грн`;
 
