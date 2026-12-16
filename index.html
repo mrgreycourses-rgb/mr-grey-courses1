@@ -396,7 +396,7 @@
         box-shadow: none !important;
     }
 
-    /* РАЗДЕЛ 10.7: ЧАСТЫЕ ВОПРОСЫ (FAQ) */
+    /* РАЗДЕЛ ВОПРОСЫ/ОТВЕТЫ (FAQ) */
     .faq-section {
         padding: 52px 0 12px;
     }
@@ -431,16 +431,12 @@
     }
 
     .faq-item {
+        -webkit-tap-highlight-color: transparent;
         border: 1px solid rgba(184, 134, 11, 0.25);
         border-radius: 12px;
-        padding: 14px 18px;
         background: #fcfaf5;
-        transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .faq-item[open] {
-        background: var(--bg-card-hover);
-        border-color: var(--gold-main);
+        overflow: hidden;
+        transition: all 0.22s ease;
     }
 
     .faq-question {
@@ -454,6 +450,9 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        padding: 14px 18px;
+        background: #fcfaf5;
+        transition: all 0.22s ease;
     }
 
     .faq-question::-webkit-details-marker {
@@ -473,10 +472,26 @@
         content: "−";
     }
 
+    .faq-question:hover,
+    .faq-question:active,
+    .faq-item[open] > .faq-question {
+        background: linear-gradient(180deg, #f7e9c4 0%, #f1dfb0 50%, #e7cf96 100%);
+        color: #1f1709;
+        border-color: #faefd2;
+        filter: brightness(0.7);
+        box-shadow: 0 4px 12px rgba(212, 178, 106, 0.25), inset 0 1px 1px rgba(255, 252, 238, 0.9);
+    }
+
+    .faq-question:hover::after,
+    .faq-question:active::after,
+    .faq-item[open] > .faq-question::after {
+        color: #1f1709;
+    }
+
     .faq-answer {
-        margin-top: 10px;
-        padding-top: 10px;
+        padding: 12px 18px 16px;
         border-top: 1px solid rgba(184, 134, 11, 0.14);
+        background: var(--bg-card-hover);
         font-size: 14.5px;
         line-height: 1.6;
         color: #2c2823;
@@ -861,6 +876,7 @@
 
         .faq-question {
             font-size: 16px;
+            padding: 12px 14px;
         }
 
         .charity-section {
@@ -1252,17 +1268,17 @@
         </div>
     </section>
 
-    <!-- РАЗДЕЛ 10.7: ЧАСТЫЕ ВОПРОСЫ -->
+    <!-- РАЗДЕЛ ВОПРОСЫ/ОТВЕТЫ -->
     <section class="faq-section" id="faq-10-7">
         <div class="section-header">
             <span class="section-kicker">ПОРЯДОК ОПЛАТЫ И ПОЛУЧЕНИЯ ДОСТУПА</span>
-            <h2 class="section-title">10.7. Частые вопросы</h2>
+            <h2 class="section-title">Вопросы/Ответы</h2>
             <div class="section-divider"></div>
         </div>
 
         <div class="faq-card">
             <div class="faq-notice">
-                <p><strong>Важно:</strong> Все материалы, продукты, курсы и книги предоставляются исключительно в Telegram-каналах.</p>
+                <p>Все материалы, продукты, курсы и книги предоставляются исключительно в Telegram-каналах.</p>
                 <p>Сумму оплаты вы вводите сами — будьте внимательны, чтобы она совпадала с ценой выбранного продукта.</p>
             </div>
 
