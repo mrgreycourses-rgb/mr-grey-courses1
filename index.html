@@ -396,6 +396,96 @@
         box-shadow: none !important;
     }
 
+    /* РАЗДЕЛ 10.7: ЧАСТЫЕ ВОПРОСЫ (FAQ) */
+    .faq-section {
+        padding: 52px 0 12px;
+    }
+
+    .faq-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        border-radius: 18px;
+        padding: 28px 32px;
+        box-shadow: 0 10px 30px rgba(80, 58, 10, 0.08);
+    }
+
+    .faq-notice {
+        background: #fff8e1;
+        border-left: 4px solid var(--gold-main);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #2c2823;
+    }
+
+    .faq-notice p + p {
+        margin-top: 8px;
+    }
+
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .faq-item {
+        border: 1px solid rgba(184, 134, 11, 0.25);
+        border-radius: 12px;
+        padding: 14px 18px;
+        background: #fcfaf5;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item[open] {
+        background: var(--bg-card-hover);
+        border-color: var(--gold-main);
+    }
+
+    .faq-question {
+        cursor: pointer;
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-main);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .faq-question::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-question::after {
+        content: "+";
+        font-family: 'Inter', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--gold-dark);
+        flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-question::after {
+        content: "−";
+    }
+
+    .faq-answer {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(184, 134, 11, 0.14);
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #2c2823;
+    }
+
+    .faq-answer p + p {
+        margin-top: 6px;
+    }
+
     /* БЛОК Щедрость-причина Богатства! */
     .charity-section {
         padding: 16px 0 8px;
@@ -758,6 +848,19 @@
 
         .course-title {
             font-size: 22px;
+        }
+
+        .faq-section {
+            padding: 36px 0 8px;
+        }
+
+        .faq-card {
+            padding: 20px 16px;
+            border-radius: 14px;
+        }
+
+        .faq-question {
+            font-size: 16px;
         }
 
         .charity-section {
@@ -1149,6 +1252,76 @@
         </div>
     </section>
 
+    <!-- РАЗДЕЛ 10.7: ЧАСТЫЕ ВОПРОСЫ -->
+    <section class="faq-section" id="faq-10-7">
+        <div class="section-header">
+            <span class="section-kicker">ПОРЯДОК ОПЛАТЫ И ПОЛУЧЕНИЯ ДОСТУПА</span>
+            <h2 class="section-title">10.7. Частые вопросы</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="faq-card">
+            <div class="faq-notice">
+                <p><strong>Важно:</strong> Все материалы, продукты, курсы и книги предоставляются исключительно в Telegram-каналах.</p>
+                <p>Сумму оплаты вы вводите сами — будьте внимательны, чтобы она совпадала с ценой выбранного продукта.</p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question">Как получить доступ к курсу или книге после оплаты?</summary>
+                    <div class="faq-answer">
+                        <p>После оплаты вернитесь на сайт в выбранный курс или книгу и нажмите «Отправить чек».</p>
+                        <p>Прикрепите через 📎 чек или скриншот квитанции. После проверки оплаты вам придёт сообщение с кнопкой для подачи заявки на доступ в соответствующий Telegram-канал или группу выбранного вами продукта.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Сколько времени занимает проверка чека и выдача доступа?</summary>
+                    <div class="faq-answer">
+                        <p>Проверки проходят вручную после получения чека — обычно в течение суток.</p>
+                        <p>Как только оплата подтверждена, бот отправляет дальнейшие инструкции и кнопку для подачи заявки на доступ в соответствующий Telegram-канал или группу выбранного вами продукта.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Что делать, если я отправил чек, но ещё не получил доступ?</summary>
+                    <div class="faq-answer">
+                        <p>Убедитесь, что прикрепили именно фото или скриншот чека в чат с ботом и дождались ответа о том, что квитанция получена.</p>
+                        <p>Если прошло больше заявленного времени проверки, просто дождитесь обработки — повторно оплачивать не нужно.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Нужно ли писать кому-то в личные сообщения в Telegram?</summary>
+                    <div class="faq-answer">
+                        <p>Нет, вся подача чека и дальнейшие шаги идут через бота и заявку на вступление. Личные переписки для оформления доступа не требуются.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Почему после нажатия кнопки доступа я не попадаю в канал или группу сразу?</summary>
+                    <div class="faq-answer">
+                        <p>Вход устроен через заявку на вступление с одобрением: сначала вы отправляете заявку по кнопке, а после сверки оплаты она одобряется, чтобы доступ был только у оплативших участников.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Можно ли переслать ссылку на заявку другому человеку?</summary>
+                    <div class="faq-answer">
+                        <p>Нет — будете удалены из канала и заблокированы.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Что если я отправил два фото чека подряд?</summary>
+                    <div class="faq-answer">
+                        <p>Ничего страшного: бот фиксирует обращение, а при проверке оплаты будут видны прикреплённые вложения. Дублировать заявку отдельно не нужно.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- БЛОК Щедрость-причина Богатства! -->
     <section class="charity-section" id="charity-section">
         <div class="charity-card">
@@ -1482,8 +1655,8 @@ document.querySelectorAll('.course-card').forEach((card) => {
         }
     });
 
-    localStorage.setItem('site_version', '10.6');
-    console.log('Mr. Grey Billionaire v10.6');
+    localStorage.setItem('site_version', '10.7');
+    console.log('Mr. Grey Billionaire v10.7');
 </script>
 </body>
 </html>
